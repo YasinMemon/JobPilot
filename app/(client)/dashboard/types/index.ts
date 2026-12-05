@@ -52,7 +52,7 @@ export interface EmailComposerState {
 
   // Handlers — JD input
   handleJobDescriptionChange: (
-    e: React.ChangeEvent<HTMLTextAreaElement>,
+    e: React.ChangeEvent<HTMLTextAreaElement> | string,
   ) => void;
   handleClearJobDescription: () => void;
 
