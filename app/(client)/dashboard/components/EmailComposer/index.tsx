@@ -1,6 +1,7 @@
 "use client";
 
 import { FileText, Loader2, Sparkles } from "lucide-react";
+import ScreenshotImport from "./ScreenshotImport";
 import type { EmailComposerState } from "../../types";
 
 type EmailComposerProps = Pick<
@@ -45,13 +46,15 @@ export function EmailComposer({
       </div>
 
       {/* Textarea */}
-      <textarea
-        className="w-full h-52 resize-none rounded-xl border border-[#27272a] bg-[#0f0f0f] px-4 py-3 text-[13px] text-zinc-300 placeholder:text-zinc-600 leading-relaxed transition-all duration-200 focus:outline-none focus:border-blue-500/40 focus:ring-2 focus:ring-blue-500/10"
-        placeholder="paste job description here..."
-        rows={10}
-        value={jobDescription}
-        onChange={handleJobDescriptionChange}
-      />
+      <ScreenshotImport apply={handleJobDescriptionChange} replacing={!!jobDescription} disabled={isGenerating}>
+        <textarea
+          className="w-full h-52 resize-none rounded-xl border border-[#27272a] bg-[#0f0f0f] px-4 py-3 text-[13px] text-zinc-300 placeholder:text-zinc-600 leading-relaxed transition-all duration-200 focus:outline-none focus:border-blue-500/40 focus:ring-2 focus:ring-blue-500/10"
+          placeholder="paste job description here..."
+          rows={10}
+          value={jobDescription}
+          onChange={handleJobDescriptionChange}
+        />
+      </ScreenshotImport>
 
       {/* Footer: word/char count + clear */}
       <div className="flex items-center justify-between text-[11px] text-zinc-600">

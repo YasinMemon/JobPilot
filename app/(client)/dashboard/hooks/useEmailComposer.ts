@@ -82,12 +82,12 @@ export function useEmailComposer(): EmailComposerState {
   // ── JD handlers ────────────────────────────────────────────────────────────
 
   const handleJobDescriptionChange = useCallback(
-    (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-      const value = e.target.value;
+    (e: React.ChangeEvent<HTMLTextAreaElement> | string) => {
+      const value = typeof e === "string" ? e : e.target.value;
       setJobDescription(value);
       // Auto-populate "To" from any email found in the JD
       const email = extractEmail(value);
-      if (email) setTo(email);
+      if (email || typeof e === "string") setTo(email || "");
     },
     [],
   );
